@@ -1,0 +1,26 @@
+# Configuracion de Netlify para IRONMAN Documentacion
+
+[build]
+  # Directorio de publicacion (donde esta el index.html)
+  publish = "."
+
+# Configuracion de headers para mejor rendimiento
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache para assets estaticos
+[[headers]]
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Redireccion para SPA (por si se accede a rutas directas)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

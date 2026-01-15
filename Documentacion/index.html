@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRONMAN - Documentacion</title>
+    <meta name="description" content="Sistema inteligente de pagos por transferencia bancaria. Documentacion comercial y guia de integracion.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e94560;
+            --primary-dark: #c73e54;
+            --dark: #1a1a2e;
+            --dark-light: #16213e;
+            --dark-lighter: #0f3460;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #27ae60;
+            --info: #3498db;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: var(--light);
+        }
+
+        /* ========== NAVIGATION ========== */
+        .main-nav {
+            background: var(--dark);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 5px;
+        }
+
+        .nav-item {
+            padding: 12px 24px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        /* ========== PAGE SECTIONS ========== */
+        .page {
+            display: none;
+            padding-top: 70px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 50%, var(--dark-lighter) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e94560' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-logo {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero-small {
+            padding: 50px 20px;
+        }
+
+        .hero-small .hero-logo {
+            font-size: 2.5rem;
+        }
+
+        .hero-small .hero-tagline {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+        }
+
+        /* ========== SECTIONS ========== */
+        .section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-white {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .section-gray {
+            background: linear-gradient(135deg, var(--light) 0%, #e9ecef 100%);
+            padding: 60px 20px;
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-dark .section-title {
+            color: white;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            max-width: 700px;
+            margin: -20px auto 40px;
+        }
+
+        /* ========== GRIDS ========== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), #ff6b6b);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Problem Cards */
+        .problem-card {
+            background: #fff5f5;
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .problem-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* ========== FLOW DIAGRAM ========== */
+        .flow-diagram {
+            background: linear-gradient(135deg, var(--light) 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .flow-title {
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .flow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 130px;
+            max-width: 170px;
+            text-align: center;
+            position: relative;
+        }
+
+        .flow-step-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .flow-step-icon.buyer { border: 3px solid var(--info); }
+        .flow-step-icon.system { border: 3px solid var(--primary); }
+        .flow-step-icon.seller { border: 3px solid var(--success); }
+
+        .flow-step h4 {
+            font-size: 0.85rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .flow-step p {
+            font-size: 0.75rem;
+            color: var(--gray);
+            line-height: 1.4;
+        }
+
+        .flow-arrow {
+            position: absolute;
+            top: 35px;
+            right: -15px;
+            font-size: 1.3rem;
+            color: #ccc;
+            z-index: 1;
+        }
+
+        .flow-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.buyer { background: var(--info); }
+        .legend-dot.system { background: var(--primary); }
+        .legend-dot.seller { background: var(--success); }
+
+        /* ========== PERSPECTIVES ========== */
+        .perspectives {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .perspective-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .perspective-header {
+            padding: 25px 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .perspective-header.buyer { background: linear-gradient(135deg, var(--info), #2980b9); }
+        .perspective-header.seller { background: linear-gradient(135deg, var(--success), #1e8449); }
+
+        .perspective-header-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .perspective-header h3 { font-size: 1.3rem; }
+        .perspective-header span { font-size: 0.9rem; opacity: 0.9; }
+
+        .perspective-steps { padding: 30px; }
+
+        .p-step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+
+        .p-step:last-child { margin-bottom: 0; }
+
+        .p-step-num {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .buyer + .perspective-steps .p-step-num { background: var(--info); }
+        .seller + .perspective-steps .p-step-num { background: var(--success); }
+
+        .p-step-content h4 { color: var(--dark); font-size: 1rem; margin-bottom: 5px; }
+        .p-step-content p { color: var(--gray); font-size: 0.9rem; line-height: 1.5; }
+
+        /* ========== SCENARIOS ========== */
+        .scenarios-title {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin: 60px 0 30px;
+        }
+
+        .scenario-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid;
+        }
+
+        .scenario-card.exact { border-color: var(--success); }
+        .scenario-card.excess { border-color: var(--warning); }
+        .scenario-card.partial { border-color: var(--danger); }
+        .scenario-card.expired { border-color: var(--gray); }
+
+        .scenario-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .scenario-card.exact h4 { color: var(--success); }
+        .scenario-card.excess h4 { color: var(--warning); }
+        .scenario-card.partial h4 { color: var(--danger); }
+        .scenario-card.expired h4 { color: var(--gray); }
+
+        .scenario-card p { color: var(--gray); font-size: 0.9rem; margin-bottom: 10px; }
+
+        .scenario-result {
+            background: var(--light);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #444;
+        }
+
+        .scenario-result strong { display: block; margin-bottom: 5px; color: var(--dark); }
+
+        /* ========== BENEFITS ========== */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .benefit-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .benefit-item h3 { margin-bottom: 10px; font-size: 1.1rem; }
+        .benefit-item p { opacity: 0.8; font-size: 0.9rem; }
+
+        /* ========== CASES ========== */
+        .case-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .case-header {
+            background: linear-gradient(135deg, var(--primary), #ff6b6b);
+            padding: 25px;
+            color: white;
+        }
+
+        .case-header h3 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .case-body { padding: 25px; }
+        .case-body p { color: var(--gray); font-size: 0.95rem; }
+
+        .case-features {
+            margin-top: 15px;
+            list-style: none;
+        }
+
+        .case-features li {
+            padding: 8px 0;
+            color: #444;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .case-features li:last-child { border-bottom: none; }
+        .check { color: var(--primary); font-weight: bold; }
+
+        /* ========== TABLES ========== */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--dark), var(--dark-light));
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover { background: var(--light); }
+        .feature-yes { color: var(--success); font-weight: bold; }
+        .feature-no { color: var(--danger); }
+
+        /* ========== CODE BLOCKS ========== */
+        .code-block {
+            background: var(--dark);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            color: #e9ecef;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .code-block .comment { color: var(--gray); }
+        .code-block .string { color: #a3e635; }
+        .code-block .keyword { color: #f472b6; }
+        .code-block .number { color: #fbbf24; }
+
+        .code-label {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 5px 5px 0 0;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: -5px;
+            font-family: 'Consolas', monospace;
+        }
+
+        /* ========== ENDPOINTS ========== */
+        .endpoint-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            background: var(--light);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .method {
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .method.post { background: var(--success); color: white; }
+        .method.get { background: var(--info); color: white; }
+
+        .endpoint-path {
+            font-family: 'Consolas', monospace;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .endpoint-body { padding: 20px; }
+        .endpoint-description { margin-bottom: 15px; color: var(--gray); }
+
+        /* ========== INFO BOXES ========== */
+        .info-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .info-box.tip { background: #d1fae5; border-left: 4px solid var(--success); }
+        .info-box.warning { background: #fef3c7; border-left: 4px solid var(--warning); }
+        .info-box.important { background: #fee2e2; border-left: 4px solid var(--danger); }
+
+        .info-box-icon { font-size: 1.5rem; }
+        .info-box-content h4 { color: var(--dark); margin-bottom: 5px; }
+        .info-box-content p { margin: 0; font-size: 0.9rem; color: #555; }
+
+        /* ========== STEPS ========== */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .step-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #ff6b6b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .step-title { font-size: 1.2rem; color: var(--dark); }
+        .step-content { margin-left: 55px; }
+
+        /* ========== STATUS BADGES ========== */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* ========== CTA ========== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), #ff6b6b);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-section p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer p { opacity: 0.7; font-size: 0.9rem; }
+
+        .footer-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover { text-decoration: underline; }
+
+        /* ========== SUB NAVIGATION ========== */
+        .sub-nav {
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .sub-nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+
+        .sub-nav a {
+            color: var(--dark);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .sub-nav a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-container {
+                height: 60px;
+            }
+
+            .nav-logo {
+                font-size: 1.4rem;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 20px;
+                gap: 10px;
+            }
+
+            .nav-menu.open {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-logo {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .section-white {
+                padding: 30px 20px;
+                margin: 30px 15px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .flow-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .flow-step {
+                max-width: 100%;
+            }
+
+            .flow-arrow {
+                display: none;
+            }
+
+            .perspectives {
+                grid-template-columns: 1fr;
+            }
+
+            .step-content {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+
+            .sub-nav {
+                top: 60px;
+            }
+
+            .page {
+                padding-top: 60px;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="showPage('home')">IRONMAN</div>
+            <button class="mobile-toggle" onclick="toggleMenu()">&#9776;</button>
+            <div class="nav-menu" id="navMenu">
+                <a class="nav-item active" data-page="home" onclick="showPage('home')">Inicio</a>
+                <a class="nav-item" data-page="comercial" onclick="showPage('comercial')">Producto</a>
+                <a class="nav-item" data-page="integracion" onclick="showPage('integracion')">Integracion</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page active" id="page-home">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-logo">IRONMAN</h1>
+                <p class="hero-tagline">Sistema Inteligente de Pagos por Transferencia</p>
+                <p class="hero-description">
+                    Automatiza la recepcion de pagos por transferencia bancaria con CVU dinamicos,
+                    validacion en tiempo real y conciliacion automatica.
+                </p>
+                <div style="margin-top: 40px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a class="cta-button" onclick="showPage('comercial')">Ver Producto</a>
+                    <a class="cta-button" style="background: transparent; border: 2px solid white; color: white;" onclick="showPage('integracion')">Guia de Integracion</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-white" style="margin-top: -40px; position: relative; z-index: 2;">
+            <h2 class="section-title">Documentacion</h2>
+            <p class="section-subtitle">
+                Explora la documentacion completa de IRONMAN para conocer el producto y aprender a integrarlo.
+            </p>
+            <div class="grid-2">
+                <div class="card" onclick="showPage('comercial')" style="cursor: pointer;">
+                    <div class="card-icon">&#x1F4BC;</div>
+                    <h3>Documento Comercial</h3>
+                    <p>Conoce que es IRONMAN, que problemas resuelve, como funciona y los beneficios para tu negocio. Ideal para decisores y equipos de negocio.</p>
+                </div>
+                <div class="card" onclick="showPage('integracion')" style="cursor: pointer;">
+                    <div class="card-icon">&#x1F4BB;</div>
+                    <h3>Guia de Integracion</h3>
+                    <p>Documentacion tecnica para integrar IRONMAN en tu e-commerce. Endpoints, ejemplos de codigo, manejo de estados y webhooks.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="section-dark">
+            <h2 class="section-title">Caracteristicas Principales</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-number">CVU</div>
+                    <h3>Unico por Orden</h3>
+                    <p>Cada transaccion tiene su propio CVU, eliminando confusiones</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">30s</div>
+                    <h3>Deteccion Rapida</h3>
+                    <p>Los pagos se detectan en menos de 30 segundos</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">24/7</div>
+                    <h3>Automatizado</h3>
+                    <p>Funciona sin intervencion manual los 365 dias</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">API</div>
+                    <h3>Facil Integracion</h3>
+                    <p>API REST simple para cualquier plataforma</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>IRONMAN - Sistema Inteligente de Pagos por Transferencia</p>
+            <p style="margin-top: 10px;">Desarrollado con integracion Multicuenta (PayCloud)</p>
+        </footer>
+    </div>
+
+    <!-- ==================== COMERCIAL PAGE ==================== -->
+    <div class="page" id="page-comercial">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-logo">IRONMAN</h1>
+                <p class="hero-tagline">Sistema Inteligente de Pagos por Transferencia</p>
+                <p class="hero-description">
+                    Automatiza la recepcion de pagos por transferencia bancaria con CVU dinamicos,
+                    validacion en tiempo real y conciliacion automatica.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sub Navigation -->
+        <nav class="sub-nav">
+            <div class="sub-nav-content">
+                <a href="#problema">El Problema</a>
+                <a href="#solucion">La Solucion</a>
+                <a href="#flujo">Flujo de Operacion</a>
+                <a href="#beneficios">Beneficios</a>
+                <a href="#casos">Casos de Uso</a>
+                <a href="#comparativa">Comparativa</a>
+            </div>
+        </nav>
+
+        <!-- Problem Section -->
+        <div class="section-white" id="problema" style="margin-top: -40px; position: relative; z-index: 2;">
+            <h2 class="section-title">El Problema</h2>
+            <p class="section-subtitle">
+                Recibir pagos por transferencia bancaria de forma manual presenta multiples desafios
+                que afectan la operacion de tu negocio
+            </p>
+            <div class="grid-4">
+                <div class="problem-card">
+                    <h3>Confusion de Pagos</h3>
+                    <p>Cuando varios clientes transfieren al mismo CBU/CVU, es dificil saber quien pago.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Conciliacion Manual</h3>
+                    <p>Revisar extractos bancarios consume horas de trabajo y es propenso a errores.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Pagos Incompletos</h3>
+                    <p>Los clientes a veces transfieren de menos o de mas, generando problemas.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Sin Tiempo Real</h3>
+                    <p>El cliente queda esperando confirmacion afectando la experiencia de compra.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solution Section -->
+        <section class="section-gray" id="solucion">
+            <div class="section" style="padding-top: 0;">
+                <h2 class="section-title">La Solucion IRONMAN</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon">$</div>
+                        <h3>CVU Unico por Orden</h3>
+                        <p>Cada compra genera automaticamente un CVU/Alias exclusivo. No hay confusion.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">&#x23F1;</div>
+                        <h3>Deteccion en Tiempo Real</h3>
+                        <p>El sistema detecta pagos en segundos, notificando al cliente al instante.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">&#x2713;</div>
+                        <h3>Validacion Inteligente</h3>
+                        <p>Verifica automaticamente si el monto es correcto, parcial o excedente.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">&#x21BB;</div>
+                        <h3>Conciliacion Automatica</h3>
+                        <p>Excedentes y pagos parciales se gestionan sin intervencion manual.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">&#x23F0;</div>
+                        <h3>Expiracion Controlada</h3>
+                        <p>Los CVU expiran automaticamente evitando dinero perdido.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">&#x1F4CA;</div>
+                        <h3>Monitoreo Completo</h3>
+                        <p>Dashboard con metricas en tiempo real e historial de transacciones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flow Section -->
+        <section class="section" id="flujo">
+            <h2 class="section-title">Flujo de Operacion</h2>
+            <p class="section-subtitle">
+                Conoce paso a paso como IRONMAN automatiza todo el proceso de cobro por transferencia.
+            </p>
+
+            <div class="flow-diagram">
+                <h3 class="flow-title">Vision General del Proceso</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-step-icon buyer">&#x1F6D2;</div>
+                        <h4>Cliente Compra</h4>
+                        <p>Selecciona productos y elige transferencia</p>
+                        <span class="flow-arrow">&#x27A1;</span>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon system">&#x2699;</div>
+                        <h4>Genera CVU</h4>
+                        <p>IRONMAN crea CVU unico</p>
+                        <span class="flow-arrow">&#x27A1;</span>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon buyer">&#x1F4B3;</div>
+                        <h4>Transfiere</h4>
+                        <p>Cliente paga desde su banco</p>
+                        <span class="flow-arrow">&#x27A1;</span>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon system">&#x1F50D;</div>
+                        <h4>Detecta Pago</h4>
+                        <p>Valida la transferencia</p>
+                        <span class="flow-arrow">&#x27A1;</span>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon buyer">&#x2705;</div>
+                        <h4>Confirmacion</h4>
+                        <p>Cliente ve confirmacion</p>
+                        <span class="flow-arrow">&#x27A1;</span>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon seller">&#x1F4B0;</div>
+                        <h4>Recaudacion</h4>
+                        <p>Dinero al vendedor</p>
+                    </div>
+                </div>
+                <div class="flow-legend">
+                    <div class="legend-item"><span class="legend-dot buyer"></span> Accion del Comprador</div>
+                    <div class="legend-item"><span class="legend-dot system"></span> Proceso Automatico</div>
+                    <div class="legend-item"><span class="legend-dot seller"></span> Beneficio Vendedor</div>
+                </div>
+            </div>
+
+            <div class="perspectives">
+                <div class="perspective-card">
+                    <div class="perspective-header buyer">
+                        <div class="perspective-header-icon">&#x1F464;</div>
+                        <div>
+                            <h3>Experiencia del Comprador</h3>
+                            <span>Lo que ve y hace el cliente</span>
+                        </div>
+                    </div>
+                    <div class="perspective-steps">
+                        <div class="p-step">
+                            <div class="p-step-num">1</div>
+                            <div class="p-step-content">
+                                <h4>Selecciona productos</h4>
+                                <p>Navega el catalogo, agrega al carrito y procede al checkout.</p>
+                            </div>
+                        </div>
+                        <div class="p-step">
+                            <div class="p-step-num">2</div>
+                            <div class="p-step-content">
+                                <h4>Elige transferencia</h4>
+                                <p>En el checkout, selecciona "Pagar por transferencia bancaria".</p>
+                            </div>
+                        </div>
+                        <div class="p-step">
+                            <div class="p-step-num">3</div>
+                            <div class="p-step-content">
+                                <h4>Recibe datos de pago</h4>
+                                <p>Ve CVU, Alias, monto y contador de tiempo limite.</p>
+                            </div>
+                        </div>
+                        <div class="p-step">
+                            <div class="p-step-num">4</div>
+                            <div class="p-step-content">
+                                <h4>Realiza la transferencia</h4>
+                                <p>Desde su homebanking, transfiere al CVU/Alias.</p>
+                            </div>
+                        </div>
+                        <div class="p-step">
+                            <div class="p-step-num">5</div>
+                            <div class="p-step-content">
+                                <h4>Confirmacion instantanea</h4>
+                                <p>La pantalla muestra "Pago recibido" automaticamente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="perspective-card">
+                    <div class="perspective-header seller">
+                        <div class="perspective-header-icon">&#x1F3E2;</div>
+                        <div>
+                            <h3>Experiencia del Vendedor</h3>
+                            <span>Lo que sucede de tu lado</span>
+                        </div>
+                    </div>
+                    <div class="perspective-steps">
+                        <div class="p-step">
+                            <div class="p-step-num">1</div>
+                            <div class="p-step-content">
+                                <h4>Orden creada</h4>
+                                <p>Se registra la orden con estado "Esperando pago".</p>
+                            </div>
+                        </div>
+                        <div class="p-step">
+                            <div class="p-step-num">2</div>
+                            <div class="p-step-content">
+                                <h4>CVU asignado automaticamente</h4>
+                                <p>IRONMAN genera un CVU exclusivo. Sin intervencion.</p>
+                            </div>
+                        </div>
+                        <div class="p-step">
+                            <div class="p-step-num">3</div>
+                            <div class="p-step-content">
+                                <h4>Monitoreo continuo</h4>
+                                <p>El sistema vigila si llega dinero cada pocos segundos.</p>
+                            </div>
+                        </div>
+                        <div class="p-step">
+                            <div class="p-step-num">4</div>
+                            <div class="p-step-content">
+                                <h4>Validacion inteligente</h4>
+                                <p>Verifica el monto y actua segun el caso.</p>
+                            </div>
+                        </div>
+                        <div class="p-step">
+                            <div class="p-step-num">5</div>
+                            <div class="p-step-content">
+                                <h4>Dinero en tu cuenta</h4>
+                                <p>El monto se transfiere a tu cuenta de recaudacion.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="scenarios-title">Escenarios que IRONMAN Maneja Automaticamente</h3>
+            <div class="grid-4">
+                <div class="scenario-card exact">
+                    <h4>&#x2705; Pago Exacto</h4>
+                    <p>El cliente transfiere exactamente el monto.</p>
+                    <div class="scenario-result">
+                        <strong>Resultado:</strong>
+                        Orden pagada. Dinero a tu cuenta.
+                    </div>
+                </div>
+                <div class="scenario-card excess">
+                    <h4>&#x26A0; Pago con Excedente</h4>
+                    <p>El cliente transfiere de mas.</p>
+                    <div class="scenario-result">
+                        <strong>Resultado:</strong>
+                        Orden pagada. Excedente a tu cuenta para gestion.
+                    </div>
+                </div>
+                <div class="scenario-card partial">
+                    <h4>&#x23F3; Pago Parcial</h4>
+                    <p>El cliente transfiere de menos.</p>
+                    <div class="scenario-result">
+                        <strong>Resultado:</strong>
+                        Se extiende el tiempo para completar.
+                    </div>
+                </div>
+                <div class="scenario-card expired">
+                    <h4>&#x23F0; Sin Pago</h4>
+                    <p>No se transfiere en el tiempo limite.</p>
+                    <div class="scenario-result">
+                        <strong>Resultado:</strong>
+                        CVU eliminado. Orden expirada.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="section-dark" id="beneficios">
+            <h2 class="section-title">Beneficios Clave</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-number">0%</div>
+                    <h3>Intervencion Manual</h3>
+                    <p>Todo automatico</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">30s</div>
+                    <h3>Deteccion de Pagos</h3>
+                    <p>Monitoreo continuo</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">100%</div>
+                    <h3>Trazabilidad</h3>
+                    <p>Cada peso registrado</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">24/7</div>
+                    <h3>Operacion Continua</h3>
+                    <p>365 dias sin supervision</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases -->
+        <section class="section" id="casos">
+            <h2 class="section-title">Casos de Uso</h2>
+            <div class="grid-3">
+                <div class="case-card">
+                    <div class="case-header"><h3>&#x1F6D2; E-commerce</h3></div>
+                    <div class="case-body">
+                        <p>Tiendas online que quieren ofrecer transferencia sin complicaciones.</p>
+                        <ul class="case-features">
+                            <li><span class="check">&#x2713;</span> Integracion con carrito</li>
+                            <li><span class="check">&#x2713;</span> Confirmacion automatica</li>
+                            <li><span class="check">&#x2713;</span> Sin revisar extractos</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-header"><h3>&#x1F4BC; Servicios</h3></div>
+                    <div class="case-body">
+                        <p>Freelancers y profesionales que cobran por proyecto.</p>
+                        <ul class="case-features">
+                            <li><span class="check">&#x2713;</span> Link de pago unico</li>
+                            <li><span class="check">&#x2713;</span> Control de pagos parciales</li>
+                            <li><span class="check">&#x2713;</span> Historial organizado</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-header"><h3>&#x1F3EB; Instituciones</h3></div>
+                    <div class="case-body">
+                        <p>Clubes y colegios que recaudan cuotas.</p>
+                        <ul class="case-features">
+                            <li><span class="check">&#x2713;</span> CVU por socio/alumno</li>
+                            <li><span class="check">&#x2713;</span> Identificacion automatica</li>
+                            <li><span class="check">&#x2713;</span> Reportes de recaudacion</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="section-gray" id="comparativa">
+            <div class="section" style="padding-top: 0;">
+                <h2 class="section-title">Comparativa</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Funcionalidad</th>
+                                <th>Metodo Tradicional</th>
+                                <th>IRONMAN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Identificacion de pagos</td>
+                                <td class="feature-no">Manual por extracto</td>
+                                <td class="feature-yes">Automatica por CVU</td>
+                            </tr>
+                            <tr>
+                                <td>Confirmacion al cliente</td>
+                                <td class="feature-no">Manual (horas/dias)</td>
+                                <td class="feature-yes">Instantanea (segundos)</td>
+                            </tr>
+                            <tr>
+                                <td>Pagos duplicados</td>
+                                <td class="feature-no">Dificil de detectar</td>
+                                <td class="feature-yes">Imposible (CVU unico)</td>
+                            </tr>
+                            <tr>
+                                <td>Montos incorrectos</td>
+                                <td class="feature-no">Gestion manual</td>
+                                <td class="feature-yes">Gestion automatica</td>
+                            </tr>
+                            <tr>
+                                <td>Conciliacion</td>
+                                <td class="feature-no">Excel y horas</td>
+                                <td class="feature-yes">Automatica en tiempo real</td>
+                            </tr>
+                            <tr>
+                                <td>Operacion 24/7</td>
+                                <td class="feature-no">Requiere personal</td>
+                                <td class="feature-yes">100% automatizada</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Automatiza tus cobros hoy</h2>
+            <p>Deja de perder tiempo conciliando pagos manualmente.</p>
+            <a class="cta-button" onclick="showPage('integracion')">Ver Guia de Integracion</a>
+        </section>
+
+        <footer class="footer">
+            <p>IRONMAN - Sistema Inteligente de Pagos por Transferencia</p>
+            <div class="footer-links">
+                <a onclick="showPage('home')">Inicio</a>
+                <a onclick="showPage('integracion')">Guia de Integracion</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== INTEGRACION PAGE ==================== -->
+    <div class="page" id="page-integracion">
+        <section class="hero hero-small">
+            <div class="hero-content">
+                <h1 class="hero-logo">IRONMAN</h1>
+                <p class="hero-tagline">Guia de Integracion</p>
+            </div>
+        </section>
+
+        <!-- Sub Navigation -->
+        <nav class="sub-nav">
+            <div class="sub-nav-content">
+                <a href="#inicio-rapido">Inicio Rapido</a>
+                <a href="#flujo-integracion">Flujo</a>
+                <a href="#endpoints">Endpoints API</a>
+                <a href="#estados">Estados</a>
+                <a href="#webhooks">Webhooks</a>
+                <a href="#ejemplos">Ejemplos</a>
+                <a href="#errores">Errores</a>
+            </div>
+        </nav>
+
+        <!-- Quick Start -->
+        <section class="section" id="inicio-rapido">
+            <h2 class="section-title">Inicio Rapido</h2>
+            <p class="section-subtitle">
+                Integrar IRONMAN en tu e-commerce es simple. En solo 4 pasos podes empezar a recibir pagos.
+            </p>
+
+            <div class="info-box tip">
+                <span class="info-box-icon">&#x1F4A1;</span>
+                <div class="info-box-content">
+                    <h4>Base URL de la API</h4>
+                    <p><code>https://tu-servidor.com/api</code> - Reemplaza con la URL donde tengas desplegado IRONMAN</p>
+                </div>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-number">1</span>
+                        <h3 class="step-title">Crear la Orden</h3>
+                    </div>
+                    <div class="step-content">
+                        <p>Cuando el cliente confirma su compra, creas una orden en IRONMAN.</p>
+                        <span class="code-label">POST /api/orders</span>
+                        <div class="code-block">
+<pre>{
+  <span class="string">"customerEmail"</span>: <span class="string">"cliente@email.com"</span>,
+  <span class="string">"customerName"</span>: <span class="string">"Juan Perez"</span>,
+  <span class="string">"productName"</span>: <span class="string">"Carrito de compras"</span>,
+  <span class="string">"amount"</span>: <span class="number">15000.00</span>
+}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-number">2</span>
+                        <h3 class="step-title">Obtener el CVU de Pago</h3>
+                    </div>
+                    <div class="step-content">
+                        <p>Solicitas un CVU unico para esa orden.</p>
+                        <span class="code-label">POST /api/orders/{id}/payment-info</span>
+                        <div class="code-block">
+<pre><span class="comment">// Respuesta:</span>
+{
+  <span class="string">"cvu"</span>: <span class="string">"0000247100001251000195"</span>,
+  <span class="string">"alias"</span>: <span class="string">"orden.abc123.im"</span>,
+  <span class="string">"amount"</span>: <span class="number">15000.00</span>,
+  <span class="string">"expiresAt"</span>: <span class="string">"2024-01-15T10:10:00Z"</span>
+}</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-number">3</span>
+                        <h3 class="step-title">Mostrar al Cliente</h3>
+                    </div>
+                    <div class="step-content">
+                        <p>Mostras los datos de pago: CVU, Alias, monto y tiempo restante. El cliente transfiere desde su banco.</p>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-header">
+                        <span class="step-number">4</span>
+                        <h3 class="step-title">Recibir Confirmacion</h3>
+                    </div>
+                    <div class="step-content">
+                        <p>IRONMAN detecta el pago automaticamente. Consultalo via polling o webhook.</p>
+                        <span class="code-label">GET /api/orders/{id}/status</span>
+                        <div class="code-block">
+<pre><span class="comment">// Respuesta cuando se pago:</span>
+{
+  <span class="string">"status"</span>: <span class="string">"paid"</span>,
+  <span class="string">"paidAt"</span>: <span class="string">"2024-01-15T10:05:30Z"</span>
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flow -->
+        <section class="section-gray" id="flujo-integracion">
+            <div class="section" style="padding-top: 0;">
+                <h2 class="section-title">Flujo de Integracion</h2>
+                <div class="flow-diagram">
+                    <h3 class="flow-title">Interaccion E-commerce - IRONMAN - Banco</h3>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-step-icon buyer">&#x1F6D2;</div>
+                            <h4>Checkout</h4>
+                            <p>Cliente confirma</p>
+                            <span class="flow-arrow">&#x27A1;</span>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-step-icon buyer">&#x1F4E4;</div>
+                            <h4>POST /orders</h4>
+                            <p>Tu e-commerce</p>
+                            <span class="flow-arrow">&#x27A1;</span>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-step-icon system">&#x2699;</div>
+                            <h4>Genera CVU</h4>
+                            <p>IRONMAN</p>
+                            <span class="flow-arrow">&#x27A1;</span>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-step-icon seller">&#x1F3E6;</div>
+                            <h4>Transferencia</h4>
+                            <p>Banco</p>
+                            <span class="flow-arrow">&#x27A1;</span>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-step-icon system">&#x1F50D;</div>
+                            <h4>Detecta</h4>
+                            <p>IRONMAN</p>
+                            <span class="flow-arrow">&#x27A1;</span>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-step-icon buyer">&#x2705;</div>
+                            <h4>Confirma</h4>
+                            <p>Tu e-commerce</p>
+                        </div>
+                    </div>
+                    <div class="flow-legend">
+                        <div class="legend-item"><span class="legend-dot buyer"></span> Tu E-commerce</div>
+                        <div class="legend-item"><span class="legend-dot system"></span> IRONMAN</div>
+                        <div class="legend-item"><span class="legend-dot seller"></span> Sistema Bancario</div>
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <span class="info-box-icon">&#x26A0;</span>
+                    <div class="info-box-content">
+                        <h4>Tiempo de Expiracion</h4>
+                        <p>Cada CVU expira en <strong>10 minutos</strong>. Si no se paga, la orden queda como "expired".</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Endpoints -->
+        <section class="section" id="endpoints">
+            <h2 class="section-title">Endpoints de la API</h2>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-path">/api/orders</span>
+                </div>
+                <div class="endpoint-body">
+                    <p class="endpoint-description">Crea una nueva orden de compra.</p>
+                    <h4>Request Body</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Campo</th><th>Tipo</th><th>Requerido</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>customerEmail</code></td><td>string</td><td style="color:var(--primary);">Si</td></tr>
+                                <tr><td><code>customerName</code></td><td>string</td><td style="color:var(--primary);">Si</td></tr>
+                                <tr><td><code>productName</code></td><td>string</td><td style="color:var(--primary);">Si</td></tr>
+                                <tr><td><code>amount</code></td><td>number</td><td style="color:var(--primary);">Si</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-path">/api/orders/{id}/payment-info</span>
+                </div>
+                <div class="endpoint-body">
+                    <p class="endpoint-description">Genera un CVU/Alias unico para recibir el pago.</p>
+                    <h4>Respuesta</h4>
+                    <div class="code-block">
+<pre>{
+  <span class="string">"success"</span>: <span class="keyword">true</span>,
+  <span class="string">"data"</span>: {
+    <span class="string">"orderId"</span>: <span class="string">"uuid"</span>,
+    <span class="string">"cvu"</span>: <span class="string">"0000247100001251000195"</span>,
+    <span class="string">"alias"</span>: <span class="string">"orden.abc123.im"</span>,
+    <span class="string">"amount"</span>: <span class="string">"15000.00"</span>,
+    <span class="string">"expiresAt"</span>: <span class="string">"2024-01-15T10:10:00Z"</span>,
+    <span class="string">"expirationMinutes"</span>: <span class="number">10</span>
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/api/orders/{id}/status</span>
+                </div>
+                <div class="endpoint-body">
+                    <p class="endpoint-description">Consulta el estado actual de la orden. Usa este endpoint para polling.</p>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/api/orders/{id}</span>
+                </div>
+                <div class="endpoint-body">
+                    <p class="endpoint-description">Obtiene todos los detalles de una orden.</p>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/api/health</span>
+                </div>
+                <div class="endpoint-body">
+                    <p class="endpoint-description">Verifica que el sistema este funcionando correctamente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estados -->
+        <section class="section-gray" id="estados">
+            <div class="section" style="padding-top: 0;">
+                <h2 class="section-title">Estados de la Orden</h2>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Estado</th><th>Descripcion</th><th>Accion</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="status-badge" style="background:#fef3c7;color:#92400e;">pending</span></td>
+                                <td>Orden creada, sin CVU</td>
+                                <td>Llamar a <code>/payment-info</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-badge" style="background:#dbeafe;color:#1e40af;">waiting_payment</span></td>
+                                <td>CVU generado, esperando pago</td>
+                                <td>Mostrar datos, iniciar polling</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-badge" style="background:#fef3c7;color:#92400e;">partial_paid</span></td>
+                                <td>Pago parcial recibido</td>
+                                <td>Informar al cliente</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-badge" style="background:#d1fae5;color:#065f46;">paid</span></td>
+                                <td>Pago completo recibido</td>
+                                <td>Confirmar compra</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-badge" style="background:#d1fae5;color:#065f46;">conciliated</span></td>
+                                <td>Pagado y conciliado</td>
+                                <td>Estado final exitoso</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-badge" style="background:#fee2e2;color:#991b1b;">expired</span></td>
+                                <td>CVU expiro sin pago</td>
+                                <td>Ofrecer reintentar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Webhooks -->
+        <section class="section" id="webhooks">
+            <h2 class="section-title">Notificaciones (Webhooks)</h2>
+
+            <h3 style="margin: 25px 0 15px; color: var(--dark);">Opcion A: Polling (Recomendado para empezar)</h3>
+            <p>Consulta el estado cada 10 segundos hasta que cambie.</p>
+            <div class="code-block">
+<pre><span class="keyword">const</span> intervalo = <span class="keyword">setInterval</span>(<span class="keyword">async</span> () => {
+  <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(<span class="string">`/api/orders/${orderId}/status`</span>);
+  <span class="keyword">const</span> data = <span class="keyword">await</span> response.json();
+
+  <span class="keyword">if</span> (data.data.status === <span class="string">'paid'</span>) {
+    clearInterval(intervalo);
+    mostrarConfirmacion();
+  } <span class="keyword">else if</span> (data.data.status === <span class="string">'expired'</span>) {
+    clearInterval(intervalo);
+    mostrarError(<span class="string">'El tiempo expiro'</span>);
+  }
+}, <span class="number">10000</span>);</pre>
+            </div>
+
+            <h3 style="margin: 25px 0 15px; color: var(--dark);">Opcion B: Webhook (Para produccion)</h3>
+            <p>Configura tu servidor para recibir notificaciones POST.</p>
+            <div class="code-block">
+<pre><span class="comment">// Payload que recibiras:</span>
+{
+  <span class="string">"event"</span>: <span class="string">"payment_received"</span>,
+  <span class="string">"orderId"</span>: <span class="string">"uuid"</span>,
+  <span class="string">"orderNumber"</span>: <span class="string">"ORD-123"</span>,
+  <span class="string">"status"</span>: <span class="string">"paid"</span>,
+  <span class="string">"amount"</span>: <span class="number">15000.00</span>,
+  <span class="string">"paidAt"</span>: <span class="string">"2024-01-15T10:05:30Z"</span>
+}</pre>
+            </div>
+        </section>
+
+        <!-- Ejemplos -->
+        <section class="section-gray" id="ejemplos">
+            <div class="section" style="padding-top: 0;">
+                <h2 class="section-title">Ejemplos de Codigo</h2>
+
+                <h3 style="margin: 25px 0 15px; color: var(--dark);">JavaScript / Node.js</h3>
+                <div class="code-block">
+<pre><span class="keyword">class</span> IronmanClient {
+  <span class="keyword">constructor</span>(baseUrl) {
+    <span class="keyword">this</span>.baseUrl = baseUrl;
+  }
+
+  <span class="keyword">async</span> crearOrden(cliente, producto, monto) {
+    <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(<span class="string">`${this.baseUrl}/api/orders`</span>, {
+      method: <span class="string">'POST'</span>,
+      headers: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> },
+      body: JSON.stringify({
+        customerEmail: cliente.email,
+        customerName: cliente.nombre,
+        productName: producto,
+        amount: monto
+      })
+    });
+    <span class="keyword">return</span> response.json();
+  }
+
+  <span class="keyword">async</span> obtenerCVU(orderId) {
+    <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(
+      <span class="string">`${this.baseUrl}/api/orders/${orderId}/payment-info`</span>,
+      { method: <span class="string">'POST'</span> }
+    );
+    <span class="keyword">return</span> response.json();
+  }
+
+  <span class="keyword">async</span> consultarEstado(orderId) {
+    <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(
+      <span class="string">`${this.baseUrl}/api/orders/${orderId}/status`</span>
+    );
+    <span class="keyword">return</span> response.json();
+  }
+}
+
+<span class="comment">// Uso:</span>
+<span class="keyword">const</span> ironman = <span class="keyword">new</span> IronmanClient(<span class="string">'https://tu-servidor.com'</span>);
+<span class="keyword">const</span> orden = <span class="keyword">await</span> ironman.crearOrden(
+  { email: <span class="string">'cliente@email.com'</span>, nombre: <span class="string">'Juan'</span> },
+  <span class="string">'Producto'</span>,
+  <span class="number">15000</span>
+);
+<span class="keyword">const</span> cvu = <span class="keyword">await</span> ironman.obtenerCVU(orden.data.id);</pre>
+                </div>
+
+                <h3 style="margin: 25px 0 15px; color: var(--dark);">Python</h3>
+                <div class="code-block">
+<pre><span class="keyword">import</span> requests
+
+<span class="keyword">class</span> IronmanClient:
+    <span class="keyword">def</span> __init__(self, base_url):
+        self.base_url = base_url
+
+    <span class="keyword">def</span> crear_orden(self, email, nombre, producto, monto):
+        response = requests.post(
+            f<span class="string">"{self.base_url}/api/orders"</span>,
+            json={
+                <span class="string">"customerEmail"</span>: email,
+                <span class="string">"customerName"</span>: nombre,
+                <span class="string">"productName"</span>: producto,
+                <span class="string">"amount"</span>: monto
+            }
+        )
+        <span class="keyword">return</span> response.json()
+
+    <span class="keyword">def</span> obtener_cvu(self, order_id):
+        response = requests.post(
+            f<span class="string">"{self.base_url}/api/orders/{order_id}/payment-info"</span>
+        )
+        <span class="keyword">return</span> response.json()
+
+<span class="comment"># Uso:</span>
+ironman = IronmanClient(<span class="string">"https://tu-servidor.com"</span>)
+orden = ironman.crear_orden(<span class="string">"cliente@email.com"</span>, <span class="string">"Juan"</span>, <span class="string">"Producto"</span>, <span class="number">15000</span>)</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Errores -->
+        <section class="section" id="errores">
+            <h2 class="section-title">Manejo de Errores</h2>
+
+            <h3 style="margin: 25px 0 15px; color: var(--dark);">Formato de Error</h3>
+            <div class="code-block">
+<pre>{
+  <span class="string">"success"</span>: <span class="keyword">false</span>,
+  <span class="string">"error"</span>: <span class="string">"Descripcion del error"</span>
+}</pre>
+            </div>
+
+            <h3 style="margin: 25px 0 15px; color: var(--dark);">Codigos HTTP</h3>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Codigo</th><th>Significado</th><th>Accion</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>200</code></td><td>Exito</td><td>Procesar normalmente</td></tr>
+                        <tr><td><code>201</code></td><td>Creado</td><td>Orden creada exitosamente</td></tr>
+                        <tr><td><code>400</code></td><td>Bad Request</td><td>Verificar campos requeridos</td></tr>
+                        <tr><td><code>404</code></td><td>No encontrado</td><td>Verificar ID de orden</td></tr>
+                        <tr><td><code>500</code></td><td>Error interno</td><td>Reintentar, contactar soporte</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box tip">
+                <span class="info-box-icon">&#x1F4A1;</span>
+                <div class="info-box-content">
+                    <h4>Buenas Practicas</h4>
+                    <p>Implementa reintentos con backoff exponencial para errores 5xx. Guarda el <code>order_id</code> en tu base de datos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist -->
+        <section class="section-gray">
+            <div class="section" style="padding-top: 0;">
+                <h2 class="section-title">Checklist de Integracion</h2>
+                <div class="table-container">
+                    <table>
+                        <tbody>
+                            <tr><td style="width:40px;text-align:center;">&#x2610;</td><td>Puedo crear ordenes con <code>POST /api/orders</code></td></tr>
+                            <tr><td style="text-align:center;">&#x2610;</td><td>Puedo generar CVU con <code>POST /api/orders/{id}/payment-info</code></td></tr>
+                            <tr><td style="text-align:center;">&#x2610;</td><td>Muestro CVU, Alias y monto al cliente</td></tr>
+                            <tr><td style="text-align:center;">&#x2610;</td><td>Muestro contador de tiempo de expiracion</td></tr>
+                            <tr><td style="text-align:center;">&#x2610;</td><td>Implemente polling o webhook para detectar pagos</td></tr>
+                            <tr><td style="text-align:center;">&#x2610;</td><td>Manejo el estado <code>paid</code> mostrando confirmacion</td></tr>
+                            <tr><td style="text-align:center;">&#x2610;</td><td>Manejo el estado <code>expired</code> ofreciendo reintentar</td></tr>
+                            <tr><td style="text-align:center;">&#x2610;</td><td>Guardo el <code>order_id</code> en mi base de datos</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>IRONMAN - Guia de Integracion</p>
+            <div class="footer-links">
+                <a onclick="showPage('home')">Inicio</a>
+                <a onclick="showPage('comercial')">Documento Comercial</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.page === pageId) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('open');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('open');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offset = 140; // Account for fixed headers
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Handle URL hash on load
+        if (window.location.hash) {
+            const hash = window.location.hash.substring(1);
+            if (hash === 'comercial' || hash === 'integracion') {
+                showPage(hash);
+            }
+        }
+    </script>
+</body>
+</html>
